@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>功能导航</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
+        body { background: #f0f0f0; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .phone-frame {
+            width: 100%; max-width: 390px;
+            background: linear-gradient(145deg, #fce4ec, #f8d7e3);
+            border-radius: 40px; padding: 20px 18px 30px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.20), 0 0 0 8px #e0d0d8;
+        }
+        .page-title { text-align: center; padding-bottom: 18px; font-size: 20px; font-weight: 700; color: #5d3e4e; border-bottom: 2px dashed rgba(93,62,78,0.15); margin-bottom: 22px; }
+        .function-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; }
+        .func-card {
+            background: rgba(255,255,255,0.70); backdrop-filter: blur(4px);
+            border-radius: 24px; padding: 22px 8px 18px; text-align: center;
+            box-shadow: 0 6px 16px rgba(160,100,130,0.12);
+            border: 1px solid rgba(255,255,255,0.6);
+            text-decoration: none; color: #3d2a35;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-height: 110px; cursor: pointer;
+            transition: transform 0.15s;
+        }
+        .func-card:active { transform: scale(0.94); }
+        .func-card .icon { font-size: 34px; margin-bottom: 10px; color: #b06b8a; background: rgba(255,220,235,0.5); width: 60px; height: 60px; line-height: 60px; border-radius: 50%; }
+        .func-card .label { font-size: 15px; font-weight: 600; color: #4d3341; }
+        .func-card .sub-label { font-size: 11px; color: #8a6a7a; margin-top: 3px; }
+        .func-card.span-full { grid-column: 1 / -1; flex-direction: row; gap: 18px; padding: 16px 20px; min-height: 70px; justify-content: center; }
+        .func-card.span-full .icon { width: 48px; height: 48px; line-height: 48px; font-size: 26px; margin-bottom: 0; }
+        .home-indicator { margin-top: 30px; display: flex; justify-content: center; }
+        .home-indicator span { display: block; width: 130px; height: 5px; background: rgba(93,62,78,0.25); border-radius: 20px; }
+    </style>
+</head>
+<body>
+<div class="phone-frame">
+    <div class="page-title">📱 功能中心</div>
+    <div class="function-grid">
+        <!-- 功能1：跳转美团 -->
+        <a href="http://dpurl.cn/4DXs8o7z" class="func-card" target="_blank">
+            <div class="icon"><i class="fas fa-utensils"></i></div>
+            <div class="label">去美团下单</div>
+            <div class="sub-label">平江沱龙峡漂流</div>
+        </a>
+
+        <!-- 功能2：跳转你的小程序（使用URL Scheme） -->
+        <a href="weixin://dl/business/?appid=你的小程序AppID&path=pages/index/index&env_version=release" class="func-card" id="goMini">
+            <div class="icon"><i class="fas fa-qrcode"></i></div>
+            <div class="label">我的小程序</div>
+            <div class="sub-label">点击直接打开</div>
+        </a>
+
+        <!-- 功能3 -->
+        <a href="#" class="func-card" onclick="alert('功能3开发中')">
+            <div class="icon"><i class="fas fa-chart-line"></i></div>
+            <div class="label">功能 3</div>
+            <div class="sub-label">数据看板</div>
+        </a>
+
+        <!-- 功能4 -->
+        <a href="#" class="func-card" onclick="alert('功能4开发中')">
+            <div class="icon"><i class="fas fa-user-friends"></i></div>
+            <div class="label">功能 4</div>
+            <div class="sub-label">团队协作</div>
+        </a>
+
+        <!-- 功能5 -->
+        <a href="#" class="func-card span-full" onclick="alert('功能5开发中')">
+            <div class="icon"><i class="fas fa-gem"></i></div>
+            <div style="display:flex; flex-direction:column; align-items:flex-start;">
+                <div class="label">功能 5 · 尊享会员</div>
+                <div class="sub-label">更多惊喜即将上线</div>
+            </div>
+        </a>
+    </div>
+    <div class="home-indicator"><span></span></div>
+</div>
+
+<script>
+    // 对功能2做兼容处理：如果在微信里打不开Scheme，给用户提示
+    document.getElementById('goMini').addEventListener('click', function(e) {
+        // 如果是安卓微信，可能无法拉起，我们给个友好提示
+        var ua = navigator.userAgent.toLowerCase();
+        var isWechat = ua.indexOf('micromessenger') !== -1;
+        var isAndroid = ua.indexOf('android') !== -1;
+        if (isWechat && isAndroid) {
+            // 延迟执行，如果跳转失败，3秒后提示
+            setTimeout(function() {
+                alert('如果未打开小程序，请点击右上角“...”在浏览器中打开，再点击“我的小程序”');
+            }, 3000);
+        }
+    });
+</script>
+</body>
+</html>
